@@ -293,7 +293,7 @@
         <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
           <div>
             <label class="block text-[11px] font-bold text-goldLight uppercase tracking-wider mb-1">Usuario</label>
-            <input type="text" id="loginUser" required placeholder="Ej. administrador" class="w-full bg-obsidian border border-gold/30 focus:border-goldLight px-3 py-2.5 text-base sm:text-sm text-cream outline-none" />
+            <input type="text" id="loginUser" required placeholder="Ej. chef" class="w-full bg-obsidian border border-gold/30 focus:border-goldLight px-3 py-2.5 text-base sm:text-sm text-cream outline-none" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-goldLight uppercase tracking-wider mb-1">Contraseña</label>
@@ -305,7 +305,7 @@
           </button>
         </form>
 
-        <!-- Panel del Cliente / Administrador (Cuenta regresiva, precios y descargar ventas) -->
+        <!-- Panel del Cliente / Administrador (Cuenta regresiva, precios, ver ventas y descargar CSV) -->
         <div id="loggedPanel" class="hidden space-y-5">
           <div class="bg-obsidian border border-gold/30 p-4 text-center">
             <p class="text-[11px] uppercase tracking-widest text-cream/60">Sesión activa</p>
@@ -319,16 +319,24 @@
             </div>
           </div>
 
-          <!-- Descargar registro de ventas -->
-          <div class="bg-obsidian border border-gold/25 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <p class="font-semibold text-sm text-cream">Registro de ventas</p>
-              <p class="text-[11px] text-cream/65">Descarga todas las ventas en archivo CSV para Excel.</p>
+          <!-- Registro de ventas: Ver en pantalla (Día/Mes/Año) + Descargar CSV -->
+          <div class="bg-obsidian border border-gold/25 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="font-semibold text-sm text-cream">Registro de ventas</p>
+                <p class="text-[11px] text-cream/65">Consulta las ventas aquí mismo sin descargar nada.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openSalesViewer()" class="min-h-[40px] inline-flex items-center justify-center gap-1.5 bg-gold hover:bg-goldLight text-obsidian font-bold text-xs uppercase tracking-wider px-3.5 py-2 cursor-pointer">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                  Ver Ventas
+                </button>
+                <button onclick="downloadSalesCSV()" id="btnDownloadSales" class="min-h-[40px] inline-flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-obsidian font-bold text-xs uppercase tracking-wider px-3.5 py-2 cursor-pointer">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  CSV
+                </button>
+              </div>
             </div>
-            <button onclick="downloadSalesCSV()" id="btnDownloadSales" class="min-h-[42px] inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-obsidian font-bold text-xs uppercase tracking-wider px-4 py-2.5 cursor-pointer shrink-0">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              Descargar CSV
-            </button>
           </div>
 
           <!-- Editor de precios de productos -->
@@ -343,6 +351,47 @@
           <button onclick="logoutSession()" class="w-full min-h-[44px] bg-obsidian hover:bg-surfaceLight text-cream border border-gold/40 uppercase tracking-[0.14em] font-bold text-xs cursor-pointer">
             Cerrar Sesión
           </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL VER VENTAS (DÍA / MES / AÑO) ================= -->
+  <div id="salesModal" class="fixed inset-0 z-[65] hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm">
+    <div class="editorial-frame bg-surface w-full max-w-2xl max-h-[90dvh] flex flex-col animate-pop shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between p-5 border-b border-gold/25 bg-obsidian shrink-0">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.22em] text-goldLight font-bold">Panel del Chef</p>
+          <h3 class="font-display font-bold text-2xl text-cream">Ventas Registradas</h3>
+        </div>
+        <button onclick="closeSalesViewer()" class="w-9 h-9 flex items-center justify-center bg-surface border border-gold/30 text-goldLight cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto overscroll-contain space-y-4">
+        <!-- Pestañas Día / Mes / Año -->
+        <div class="grid grid-cols-3 gap-2">
+          <button id="tab-dia" onclick="setSalesFilter('dia')" class="min-h-[40px] text-xs font-bold uppercase tracking-wider border cursor-pointer bg-gold text-obsidian border-gold">Por Día</button>
+          <button id="tab-mes" onclick="setSalesFilter('mes')" class="min-h-[40px] text-xs font-bold uppercase tracking-wider border cursor-pointer bg-obsidian text-cream/80 border-gold/25">Por Mes</button>
+          <button id="tab-anio" onclick="setSalesFilter('anio')" class="min-h-[40px] text-xs font-bold uppercase tracking-wider border cursor-pointer bg-obsidian text-cream/80 border-gold/25">Por Año</button>
+        </div>
+
+        <!-- Resumen -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-obsidian border border-gold/25 p-3 text-center">
+            <p class="text-[10px] uppercase tracking-wider text-cream/60">Total del periodo</p>
+            <p id="salesPeriodTotal" class="font-display font-bold text-2xl text-goldLight">$0</p>
+          </div>
+          <div class="bg-obsidian border border-gold/25 p-3 text-center">
+            <p class="text-[10px] uppercase tracking-wider text-cream/60">Pedidos</p>
+            <p id="salesPeriodCount" class="font-display font-bold text-2xl text-cream">0</p>
+          </div>
+        </div>
+
+        <!-- Lista de ventas -->
+        <div id="salesViewerContent" class="space-y-3">
+          <p class="text-xs text-cream/65 text-center py-6">Cargando ventas...</p>
         </div>
       </div>
     </div>
@@ -615,6 +664,9 @@
     let modalQty = 1;
     let countdownInterval = null;
 
+    let cachedSalesRows = [];
+    let currentSalesFilter = "dia";
+
     function loadMenuPrices() {
       const saved = JSON.parse(localStorage.getItem("charlies_custom_prices") || "{}");
       return DEFAULT_MENU_ITEMS.map(item => ({
@@ -638,6 +690,7 @@
           closeProductModal();
           closeCart();
           closeLoginModal();
+          closeSalesViewer();
         }
       });
     });
@@ -768,7 +821,6 @@
       if (!item) return;
       item.price = newPrice;
 
-      // Guardar en localStorage para que se refleje de inmediato
       const saved = JSON.parse(localStorage.getItem("charlies_custom_prices") || "{}");
       saved[id] = newPrice;
       localStorage.setItem("charlies_custom_prices", JSON.stringify(saved));
@@ -776,17 +828,139 @@
       renderMenu();
       showToast(`Precio actualizado: ${item.name} → $${newPrice}`);
 
-      // Enviar también a Google Sheets
       try {
         await fetch(URL_APPS_SCRIPT, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ tipo: "actualizar_precio", ...item })
         });
       } catch (err) {
         console.warn("Error guardando precio en Sheets:", err);
       }
+    }
+
+    /* ========= VER VENTAS EN PANTALLA (DÍA / MES / AÑO) ========= */
+    async function openSalesViewer() {
+      const modal = document.getElementById("salesModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.getElementById("salesViewerContent").innerHTML = `<p class="text-xs text-cream/65 text-center py-6">Cargando ventas desde Google Sheets...</p>`;
+      lucide.createIcons();
+
+      try {
+        const res = await fetch(`${URL_APPS_SCRIPT}?action=ventas`);
+        const data = await res.json();
+        if (!data.ok || !Array.isArray(data.ventas) || data.ventas.length <= 1) {
+          cachedSalesRows = [];
+          renderSalesViewer();
+          return;
+        }
+        cachedSalesRows = data.ventas.slice(1).map(r => {
+          const fechaObj = parseFechaVenta(r[1]);
+          return {
+            folio: r[0] || "",
+            fechaTexto: r[1] || "",
+            fechaObj,
+            modalidad: r[2] || "",
+            cliente: r[3] || "",
+            telefono: r[4] || "",
+            pago: r[7] || "",
+            total: Number(r[8] || 0),
+            productos: r[10] || ""
+          };
+        }).reverse();
+
+        renderSalesViewer();
+      } catch (err) {
+        document.getElementById("salesViewerContent").innerHTML = `<p class="text-xs text-red-400 text-center py-6">No se pudieron cargar las ventas. Verifica tu Apps Script.</p>`;
+      }
+    }
+
+    function closeSalesViewer() {
+      const modal = document.getElementById("salesModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function setSalesFilter(filter) {
+      currentSalesFilter = filter;
+      ["dia", "mes", "anio"].forEach(f => {
+        const btn = document.getElementById(`tab-${f}`);
+        if (f === filter) {
+          btn.className = "min-h-[40px] text-xs font-bold uppercase tracking-wider border cursor-pointer bg-gold text-obsidian border-gold";
+        } else {
+          btn.className = "min-h-[40px] text-xs font-bold uppercase tracking-wider border cursor-pointer bg-obsidian text-cream/80 border-gold/25 hover:border-goldLight";
+        }
+      });
+      renderSalesViewer();
+    }
+
+    function parseFechaVenta(val) {
+      if (!val) return new Date();
+      const d = new Date(val);
+      if (!isNaN(d.getTime())) return d;
+      const match = String(val).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (match) return new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]));
+      return new Date();
+    }
+
+    function renderSalesViewer() {
+      const container = document.getElementById("salesViewerContent");
+      const totalEl = document.getElementById("salesPeriodTotal");
+      const countEl = document.getElementById("salesPeriodCount");
+
+      if (cachedSalesRows.length === 0) {
+        totalEl.textContent = "$0";
+        countEl.textContent = "0";
+        container.innerHTML = `<p class="text-xs text-cream/65 text-center py-6">Aún no hay ventas registradas.</p>`;
+        return;
+      }
+
+      const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+      const groups = {};
+      let granTotal = 0;
+
+      cachedSalesRows.forEach(v => {
+        const d = v.fechaObj;
+        let key = "";
+        if (currentSalesFilter === "dia") {
+          key = `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+        } else if (currentSalesFilter === "mes") {
+          key = `${meses[d.getMonth()]} ${d.getFullYear()}`;
+        } else {
+          key = `${d.getFullYear()}`;
+        }
+
+        if (!groups[key]) groups[key] = { total: 0, items: [] };
+        groups[key].total += v.total;
+        groups[key].items.push(v);
+        granTotal += v.total;
+      });
+
+      totalEl.textContent = `$${granTotal.toLocaleString("es-MX")}`;
+      countEl.textContent = cachedSalesRows.length;
+
+      container.innerHTML = Object.entries(groups).map(([label, group]) => `
+        <div class="bg-obsidian border border-gold/25 overflow-hidden">
+          <div class="flex items-center justify-between bg-surfaceLight px-3.5 py-2.5 border-b border-gold/20">
+            <span class="font-bold text-xs uppercase tracking-wider text-goldLight">${label}</span>
+            <span class="text-xs font-bold text-cream">${group.items.length} pedido(s) • <span class="text-emerald-400">$${group.total.toLocaleString("es-MX")}</span></span>
+          </div>
+          <div class="divide-y divide-gold/10">
+            ${group.items.map(v => `
+              <div class="p-3 text-xs space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-cream">${v.folio} — ${v.cliente}</span>
+                  <span class="font-display font-bold text-goldLight text-sm">$${v.total}</span>
+                </div>
+                <p class="text-[11px] text-cream/70">${v.productos}</p>
+                <p class="text-[10px] text-cream/50">${v.fechaTexto} • ${v.modalidad} • ${v.pago}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
     }
 
     async function downloadSalesCSV() {
@@ -1205,16 +1379,18 @@
     function generateFolio() { return `#CB-${Math.floor(1000 + Math.random() * 9000)}`; }
 
     async function guardarEnSheets(pedido) {
-      if (!URL_APPS_SCRIPT) return;
+      if (!URL_APPS_SCRIPT) return false;
       try {
         await fetch(URL_APPS_SCRIPT, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ tipo: "venta", ...pedido })
         });
+        return true;
       } catch (err) {
         console.warn("No se pudo registrar en Google Sheets:", err);
+        return false;
       }
     }
 
@@ -1277,7 +1453,7 @@ ${generalNote ? `\n📝 *Nota general:* ${generalNote}` : ""}
 💰 *TOTAL:* $${total} MXN
 💳 *Pago:* ${paymentDetail}`;
 
-      guardarEnSheets({
+      await guardarEnSheets({
         folio, fecha, modalidad: deliveryLabel, cliente: name, telefono: phoneRaw,
         domicilio: address || "Recoge en sucursal",
         tiempoEstimado,
@@ -1289,7 +1465,7 @@ ${generalNote ? `\n📝 *Nota general:* ${generalNote}` : ""}
       const waUrl = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
       closeCart();
-      showToast("Abriendo WhatsApp para mandar al chef");
+      showToast("Pedido guardado y abriendo WhatsApp");
     }
 
     function showToast(text) {
