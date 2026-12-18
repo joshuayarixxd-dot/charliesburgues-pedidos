@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Charlie's Burguers & Fries | Villa de Álvarez, Col.</title>
+  <meta name="description" content="Hamburguesas al grill, Chicken Fries, Boneless y Alitas en Villa de Álvarez, Colima. Ordena en línea y pasa a recoger o pide a domicilio sin comisiones." />
+  <meta name="theme-color" content="#0B0B0D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <link rel="icon" type="image/jpeg" href="charlieslogo.JPG" />
+  <link rel="shortcut icon" type="image/jpeg" href="charlieslogo.JPG" />
+  <link rel="apple-touch-icon" href="charlieslogo.JPG" />
+
+  <!-- Google Fonts: Cinzel (Productos), Playfair Display (Títulos), Plus Jakarta Sans (Cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0D',
+            surface: '#121216',
+            surfaceLight: '#1A1A20',
+            gold: '#D4AF37',
+            goldLight: '#E8C85A',
+            goldDark: '#A68621',
+            cream: '#F4F4F6',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            product: ['"Cinzel"', 'Georgia', 'serif'],
+            body: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background-color: #0B0B0D;
+      color: #F4F4F6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: clip;
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(212, 175, 55, 0.12), transparent 68%),
+        radial-gradient(ellipse 45% 35% at 85% 95%, rgba(232, 200, 90, 0.06), transparent 70%);
+    }
+    button, a, input, select, textarea { touch-action: manipulation; }
+    .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+    .safe-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .editorial-frame {
+      position: relative;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      outline: 1px solid rgba(212, 175, 55, 0.16);
+      outline-offset: -6px;
+    }
+    .editorial-frame::before,
+    .editorial-frame::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: #E8C85A;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .editorial-frame::before { top: -1px; left: -1px; border-top: 2px solid #E8C85A; border-left: 2px solid #E8C85A; }
+    .editorial-frame::after { bottom: -1px; right: -1px; border-bottom: 2px solid #E8C85A; border-right: 2px solid #E8C85A; }
+
+    .gold-divider { height: 1px; background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.6) 50%, transparent 100%); }
+    .card-editorial { transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+    @media (hover: hover) {
+      .card-editorial:hover { transform: translateY(-4px); border-color: #E8C85A; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(232, 200, 90, 0.25); }
+      .card-editorial:hover .img-zoom { transform: scale(1.05); }
+    }
+    .img-zoom { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease; }
+    .drawer-dvh { height: 100dvh; }
+
+    @keyframes popIn { 0% { transform: scale(0.94) translateY(10px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+    .animate-pop { animation: popIn 0.22s ease-out forwards; }
+    @keyframes badgeBounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+    .animate-badge-pop { animation: badgeBounce 0.3s ease-in-out; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="sticky top-0 z-40 bg-obsidian/92 backdrop-blur-md border-b border-gold/25 safe-top">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 pb-3 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Logo: clic para abrir Login / Panel del Cliente -->
+      <button onclick="openLoginModal()" class="flex items-center gap-2.5 sm:gap-3 group min-w-0 text-left cursor-pointer" title="Acceso Administrador / Cliente">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-gold bg-surface overflow-hidden shrink-0 ring-1 ring-goldLight/40 ring-offset-2 ring-offset-obsidian">
+          <img src="charlieslogo.JPG" alt="Charlie's Burguers & Fries Logo" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='charlieslogo.jpg';" />
+        </div>
+        <div class="leading-none truncate">
+          <p class="font-display font-bold text-cream text-base sm:text-2xl tracking-tight group-hover:text-goldLight transition-colors truncate">Charlie's</p>
+          <p class="font-body text-[9px] sm:text-[10px] font-semibold tracking-[0.22em] sm:tracking-[0.28em] text-gold uppercase mt-0.5 truncate">Burguers &amp; Fries</p>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-8 uppercase tracking-[0.18em] text-xs font-semibold text-cream/80">
+        <a href="#menu" class="hover:text-goldLight transition-colors">Menú</a>
+        <a href="#ubicacion" class="hover:text-goldLight transition-colors">Ubicación</a>
+        <a href="#horarios" class="hover:text-goldLight transition-colors">Horarios</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="sessionBadge" onclick="openLoginModal()" class="hidden sm:inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-bold px-2.5 py-1.5 border border-gold/40 bg-surface text-goldLight cursor-pointer hover:border-goldLight"></button>
+        <button onclick="openCart()" class="flex items-center gap-2 bg-gold hover:bg-goldLight text-obsidian uppercase tracking-widest font-bold px-3.5 sm:px-4 min-h-[44px] rounded-none border border-goldLight/60 transition-all cursor-pointer" aria-label="Abrir carrito">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline text-xs">Mi Pedido</span>
+          <span id="headerCartCount" class="bg-obsidian text-goldLight text-xs font-bold px-1.5 py-0.5 min-w-[20px] text-center">0</span>
+          <span id="headerCartTotal" class="hidden md:inline font-body text-xs font-bold bg-black/15 px-2 py-0.5">$0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="inicio" class="relative overflow-hidden py-8 sm:py-16 px-3 sm:px-4">
+    <div class="max-w-4xl mx-auto editorial-frame bg-surface/65 px-5 sm:px-14 py-10 sm:py-16 text-center shadow-2xl shadow-black/60">
+      <div class="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-6 rounded-full border-2 border-gold bg-obsidian overflow-hidden ring-1 ring-goldLight/50 ring-offset-4 ring-offset-surface shadow-[0_0_35px_rgba(212,175,55,0.22)]">
+        <img src="charlieslogo.JPG" alt="Charlie's Logo" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='charlieslogo.jpg';" />
+      </div>
+
+      <div class="inline-flex items-center gap-2 bg-obsidian text-goldLight px-3.5 sm:px-4 py-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] mb-5 border border-gold/40">
+        <span class="w-1.5 h-1.5 rounded-full bg-goldLight animate-pulse shrink-0"></span>
+        <span>Abierto Mié a Dom • 5:00 PM - 11:00 PM</span>
+      </div>
+
+      <h1 class="font-display font-bold text-3xl sm:text-5xl md:text-6xl text-cream leading-[1.08] tracking-tight mb-5">
+        Hamburguesas <span class="text-gold italic">al grill</span> y alitas bien servidas
+      </h1>
+
+      <div class="gold-divider max-w-xs mx-auto mb-6"></div>
+
+      <p class="text-cream/80 text-sm sm:text-base max-w-xl mx-auto mb-8 sm:mb-9 leading-relaxed">
+        Ordena directo en línea <strong class="text-cream font-semibold">sin comisiones de apps</strong>. Todas nuestras hamburguesas incluyen papas crispy y puedes pasar por tu pedido o pedirlo a domicilio en <strong class="text-goldLight font-semibold">Villa de Álvarez, Colima</strong>.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+        <a href="#menu" class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 bg-gold hover:bg-goldLight text-obsidian uppercase tracking-[0.16em] font-bold text-xs sm:text-sm px-8 py-3.5 border border-goldLight/60 transition-all">
+          <i data-lucide="flame" class="w-4 h-4"></i>
+          Ver Menú y Ordenar
+        </a>
+        <a href="#ubicacion" class="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 bg-transparent hover:bg-surfaceLight text-cream uppercase tracking-[0.16em] font-semibold text-xs sm:text-sm px-7 py-3.5 border border-gold/45 transition-all">
+          <i data-lucide="map-pin" class="w-4 h-4 text-goldLight"></i>
+          Cómo llegar
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MENU SECTION ================= -->
+  <main id="menu" class="max-w-6xl mx-auto px-3 sm:px-4 py-10 sm:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7 sm:mb-8">
+      <div>
+        <span class="inline-block uppercase tracking-[0.26em] text-[10px] font-bold text-goldLight border-b border-gold/50 pb-1 mb-3">Menú Oficial</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-cream tracking-tight">¿Qué se te antoja hoy?</h2>
+      </div>
+      <div class="bg-surface border border-gold/30 px-4 py-3 max-w-md">
+        <p class="text-xs text-cream/85 flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-goldLight shrink-0"></i>
+          <span>Todas las hamburguesas incluyen papas. Cambio a papas gajo <strong class="text-goldLight">+$15</strong>.</span>
+        </p>
+      </div>
+    </div>
+
+    <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-7 sm:mb-8 -mx-3 px-3 sm:mx-0 sm:px-0"></div>
+    <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7"></div>
+  </main>
+
+  <!-- ================= LOCATION, HOURS & CONTACT ================= -->
+  <section id="ubicacion" class="bg-surface border-t border-gold/25 pb-20 md:pb-0">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-12 sm:py-14 grid md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+      <div class="editorial-frame bg-obsidian p-6 sm:p-9 flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 text-goldLight uppercase tracking-[0.24em] text-[10px] font-bold mb-3">
+            <i data-lucide="map-pin" class="w-4 h-4 text-gold"></i> Sucursal Villa de Álvarez
+          </div>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-cream mb-4">Pasa por tu pedido</h3>
+          <div class="gold-divider mb-5"></div>
+          <p class="text-cream/80 text-sm sm:text-base mb-8 leading-relaxed">
+            Ciro Barajas 672, Burócratas del Estado,<br />
+            28989 Cdad. de Villa de Álvarez, Colima, México.
+          </p>
+        </div>
+        <div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Ciro+Barajas+672+Bur%C3%B3cratas+del+Estado+28989+Villa+de+%C3%81lvarez+Colima" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-gold hover:bg-goldLight text-obsidian uppercase tracking-[0.14em] font-bold text-xs px-6 py-3.5 transition-all">
+            <i data-lucide="navigation" class="w-4 h-4"></i>
+            Cómo llegar en Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div id="horarios" class="editorial-frame bg-obsidian p-6 sm:p-9 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2 text-goldLight uppercase tracking-[0.24em] text-[10px] font-bold mb-3">
+            <i data-lucide="clock" class="w-4 h-4 text-gold"></i> Horarios de Atención
+          </div>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-cream mb-4">¡Te esperamos!</h3>
+          <div class="space-y-3 text-xs sm:text-sm border-y border-gold/25 py-4 mb-6">
+            <div class="flex flex-wrap justify-between items-center gap-2 font-semibold">
+              <span>Miércoles a Domingo</span>
+              <span class="bg-gold text-obsidian px-3 py-1 text-xs font-bold tracking-wider">17:00 – 23:00 hrs</span>
+            </div>
+            <div class="flex justify-between items-center text-cream/55">
+              <span>Lunes y Martes</span>
+              <span class="font-medium">Cerrado</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-goldLight font-bold mb-3">Nuestras redes sociales y contacto</p>
+          <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+            <a href="https://www.instagram.com/charlies_burguer1" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[155px] min-h-[46px] inline-flex items-center justify-center gap-2.5 bg-surface hover:border-goldLight text-cream font-semibold text-sm px-4 py-3 border border-gold/30 transition-all">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
+                <defs>
+                  <linearGradient id="igGrad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#E8C85A"/><stop offset="50%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#A68621"/>
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#igGrad)"/>
+                <circle cx="12" cy="12" r="4.2" stroke="#0B0B0D" stroke-width="1.8"/>
+                <circle cx="17.2" cy="6.8" r="1.2" fill="#0B0B0D"/>
+              </svg>
+              <span>@charlies_burguer1</span>
+            </a>
+
+            <a href="https://www.facebook.com/share/1EP4qWKiJ5/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[155px] min-h-[46px] inline-flex items-center justify-center gap-2.5 bg-surface hover:border-goldLight text-cream font-semibold text-sm px-4 py-3 border border-gold/30 transition-all">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#1877F2">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+              </svg>
+              <span>Facebook</span>
+            </a>
+
+            <a href="https://wa.me/5213122449447" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[155px] min-h-[46px] inline-flex items-center justify-center gap-2.5 bg-surface hover:border-goldLight text-cream font-semibold text-sm px-4 py-3 border border-gold/30 transition-all">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="#25D366">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.24.68-1.42 1.31-1.95 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.17-1.56-1.17-2.98 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.15.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.68-.17 1.36z"/>
+              </svg>
+              <span>+52 1 312 244 9447</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-gold/15 py-5 text-center text-xs text-cream/55 px-4 tracking-wide safe-bottom">
+      © <span id="yearNow">2026</span> Charlie's Burguers &amp; Fries • Villa de Álvarez, Colima. Pedidos directos sin comisiones.
+    </div>
+  </section>
+
+  <!-- ================= FLOATING MOBILE CART BAR ================= -->
+  <div id="floatingCartBar" class="fixed left-3 right-3 z-30 hidden md:hidden" style="bottom: max(0.75rem, env(safe-area-inset-bottom));">
+    <button onclick="openCart()" class="w-full min-h-[52px] bg-gold text-obsidian shadow-2xl px-4 py-3 flex items-center justify-between font-bold border border-goldLight">
+      <div class="flex items-center gap-2.5">
+        <span id="floatCartCount" class="bg-obsidian text-goldLight font-bold text-xs px-2.5 py-1">0</span>
+        <span class="uppercase tracking-[0.16em] text-xs">Ver mi pedido</span>
+      </div>
+      <span id="floatCartTotal" class="font-display font-bold text-lg text-obsidian">$0</span>
+    </button>
+  </div>
+
+  <!-- ================= MODAL LOGIN & PANEL DEL CLIENTE / ADMIN ================= -->
+  <div id="loginModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm">
+    <div class="editorial-frame bg-surface w-full max-w-lg max-h-[90dvh] flex flex-col animate-pop shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between p-5 border-b border-gold/25 bg-obsidian shrink-0">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.22em] text-goldLight font-bold">Panel Privado</p>
+          <h3 id="loginModalTitle" class="font-display font-bold text-2xl text-cream">Iniciar Sesión</h3>
+        </div>
+        <button onclick="closeLoginModal()" class="w-9 h-9 flex items-center justify-center bg-surface border border-gold/30 text-goldLight cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto overscroll-contain space-y-5">
+        <!-- Form Login -->
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-[11px] font-bold text-goldLight uppercase tracking-wider mb-1">Usuario</label>
+            <input type="text" id="loginUser" required placeholder="Ej. administrador" class="w-full bg-obsidian border border-gold/30 focus:border-goldLight px-3 py-2.5 text-base sm:text-sm text-cream outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-goldLight uppercase tracking-wider mb-1">Contraseña</label>
+            <input type="password" id="loginPass" required placeholder="••••••••" class="w-full bg-obsidian border border-gold/30 focus:border-goldLight px-3 py-2.5 text-base sm:text-sm text-cream outline-none" />
+          </div>
+          <p id="loginError" class="hidden text-xs text-red-400 font-semibold"></p>
+          <button type="submit" id="loginBtn" class="w-full min-h-[46px] bg-gold hover:bg-goldLight text-obsidian uppercase tracking-[0.16em] font-bold text-xs cursor-pointer transition-all">
+            Entrar
+          </button>
+        </form>
+
+        <!-- Panel del Cliente / Administrador (Cuenta regresiva, precios y descargar ventas) -->
+        <div id="loggedPanel" class="hidden space-y-5">
+          <div class="bg-obsidian border border-gold/30 p-4 text-center">
+            <p class="text-[11px] uppercase tracking-widest text-cream/60">Sesión activa</p>
+            <p id="loggedUserText" class="font-display font-bold text-xl text-goldLight mt-0.5"></p>
+            <p id="loggedRoleText" class="text-xs text-cream/75 mt-1"></p>
+
+            <!-- Cuenta regresiva en vivo -->
+            <div id="liveCountdownBox" class="mt-3 pt-3 border-t border-gold/20">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-cream/60 mb-1">Estado de mensualidad</p>
+              <p id="loggedCountdownText" class="font-mono font-bold text-base text-emerald-400"></p>
+            </div>
+          </div>
+
+          <!-- Descargar registro de ventas -->
+          <div class="bg-obsidian border border-gold/25 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="font-semibold text-sm text-cream">Registro de ventas</p>
+              <p class="text-[11px] text-cream/65">Descarga todas las ventas en archivo CSV para Excel.</p>
+            </div>
+            <button onclick="downloadSalesCSV()" id="btnDownloadSales" class="min-h-[42px] inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-obsidian font-bold text-xs uppercase tracking-wider px-4 py-2.5 cursor-pointer shrink-0">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Descargar CSV
+            </button>
+          </div>
+
+          <!-- Editor de precios de productos -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-goldLight">Editar precios del menú</p>
+              <span class="text-[10px] text-cream/60">Se guarda en Sheets</span>
+            </div>
+            <div id="priceEditorList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
+
+          <button onclick="logoutSession()" class="w-full min-h-[44px] bg-obsidian hover:bg-surfaceLight text-cream border border-gold/40 uppercase tracking-[0.14em] font-bold text-xs cursor-pointer">
+            Cerrar Sesión
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PANTALLA DE BLOQUEO POR MENSUALIDAD ================= -->
+  <div id="paymentLockOverlay" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-obsidian/98 backdrop-blur-md">
+    <div class="editorial-frame bg-surface w-full max-w-md p-6 sm:p-8 text-center shadow-2xl">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-500/15 border border-red-400/50 flex items-center justify-center text-red-400">
+        <i data-lucide="lock" class="w-8 h-8"></i>
+      </div>
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-cream mb-2">Acceso Suspendido</h2>
+      <p id="lockReason" class="text-sm text-cream/80 mb-5">Tu mensualidad ha vencido o está pendiente de pago.</p>
+      <div class="bg-obsidian border border-gold/35 p-4 text-left text-sm space-y-2 mb-6">
+        <p class="text-[10px] uppercase tracking-[0.2em] text-goldLight font-bold">Datos para realizar tu pago</p>
+        <p class="text-cream"><strong>Cuenta / CLABE:</strong> <span id="cuentaPagoText" class="text-goldLight">Pendiente de configurar</span></p>
+        <p class="text-xs text-cream/65">Una vez realizado tu pago, envía tu comprobante para reactivar tu acceso inmediatamente.</p>
+      </div>
+      <button onclick="openLoginModal()" class="w-full min-h-[44px] bg-gold text-obsidian uppercase tracking-[0.14em] font-bold text-xs cursor-pointer">
+        Cambiar de cuenta / Soy Administrador
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= SMART CUSTOMIZATION MODAL ================= -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-sm">
+    <div class="bg-surface border-t sm:border border-gold/45 shadow-2xl w-full max-w-md overflow-hidden animate-pop max-h-[90dvh] sm:max-h-[92vh] flex flex-col">
+      <div class="relative h-40 sm:h-44 bg-obsidian overflow-hidden shrink-0">
+        <img id="modalImg" src="" alt="Producto" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
+        <button onclick="closeProductModal()" class="absolute top-3 right-3 w-10 h-10 flex items-center justify-center bg-obsidian/85 hover:bg-obsidian text-goldLight cursor-pointer border border-gold/40">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <div class="absolute bottom-3 left-5 right-5 text-cream">
+          <span id="modalCategory" class="text-[10px] uppercase tracking-[0.24em] text-goldLight font-bold">Categoría</span>
+          <h3 id="modalTitle" class="font-product font-bold text-xl sm:text-2xl leading-tight tracking-wide">Producto</h3>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 overscroll-contain">
+        <p id="modalDesc" class="text-sm text-cream/85 leading-relaxed"></p>
+
+        <div id="burgerOptions" class="hidden space-y-3">
+          <label class="flex items-center justify-between gap-3 bg-obsidian border border-gold/25 p-3.5 min-h-[52px] cursor-pointer hover:border-goldLight transition-colors">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" id="optPapasGajo" onchange="updateModalPrice()" class="w-5 h-5 accent-amber-500 shrink-0" />
+              <div>
+                <p class="font-semibold text-sm text-cream">Cambiar papas crispy a papas gajo</p>
+                <p class="text-[11px] text-cream/65">Incluidas en tu hamburguesa</p>
+              </div>
+            </div>
+            <span class="font-display font-bold text-goldLight text-sm shrink-0">+$15</span>
+          </label>
+        </div>
+
+        <div id="wingOptions" class="hidden space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <p class="uppercase tracking-[0.16em] text-[11px] font-bold text-goldLight">Elige 1 salsa (Obligatorio)</p>
+              <span class="text-[10px] bg-gold text-obsidian px-2 py-0.5 font-bold uppercase">Requerido</span>
+            </div>
+            <div class="grid grid-cols-1 gap-2">
+              <label class="flex items-center gap-3 bg-obsidian border border-gold/20 px-3.5 py-2.5 min-h-[46px] cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-gold/10">
+                <input type="radio" name="salsa" value="BBQ" class="w-4 h-4 accent-amber-500 shrink-0" />
+                <span class="text-sm font-semibold text-cream">BBQ (Clásica ahumada)</span>
+              </label>
+              <label class="flex items-center gap-3 bg-obsidian border border-gold/20 px-3.5 py-2.5 min-h-[46px] cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-gold/10">
+                <input type="radio" name="salsa" value="Mango Habanero" class="w-4 h-4 accent-amber-500 shrink-0" />
+                <span class="text-sm font-semibold text-cream">Mango Habanero (Dulce picante)</span>
+              </label>
+              <label class="flex items-center gap-3 bg-obsidian border border-gold/20 px-3.5 py-2.5 min-h-[46px] cursor-pointer has-[:checked]:border-gold has-[:checked]:bg-gold/10">
+                <input type="radio" name="salsa" value="Buffalo" class="w-4 h-4 accent-amber-500 shrink-0" />
+                <span class="text-sm font-semibold text-cream">Buffalo (Picante clásica)</span>
+              </label>
+            </div>
+            <p id="sauceError" class="hidden text-xs text-red-400 font-semibold mt-1.5">Por favor selecciona una salsa para continuar.</p>
+          </div>
+
+          <label class="flex items-center justify-between gap-3 bg-obsidian border border-gold/25 p-3.5 min-h-[52px] cursor-pointer hover:border-goldLight transition-colors">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" id="optRanchExtra" onchange="updateModalPrice()" class="w-5 h-5 accent-amber-500 shrink-0" />
+              <div>
+                <p class="font-semibold text-sm text-cream">Agregar Aderezo Ranch extra</p>
+                <p class="text-[11px] text-cream/65">Para dipear tus alitas o boneless</p>
+              </div>
+            </div>
+            <span class="font-display font-bold text-goldLight text-sm shrink-0">+$20</span>
+          </label>
+        </div>
+
+        <div id="notesBox">
+          <label for="modalNotes" class="block uppercase tracking-[0.16em] text-[11px] font-bold text-goldLight mb-1.5">Notas para el chef (opcional)</label>
+          <textarea id="modalNotes" rows="2" maxlength="140" placeholder="Ej: Sin cebolla, sin jitomate, aderezo aparte..." class="w-full bg-obsidian border border-gold/25 focus:border-goldLight p-2.5 text-base sm:text-sm text-cream outline-none resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="uppercase tracking-[0.16em] text-[11px] font-bold text-goldLight">Cantidad</span>
+          <div class="flex items-center gap-3 bg-obsidian border border-gold/25 px-2 py-1">
+            <button onclick="changeModalQty(-1)" class="w-9 h-9 flex items-center justify-center hover:bg-surfaceLight text-goldLight font-bold cursor-pointer">-</button>
+            <span id="modalQty" class="font-display font-bold text-lg w-6 text-center text-cream">1</span>
+            <button onclick="changeModalQty(1)" class="w-9 h-9 flex items-center justify-center hover:bg-surfaceLight text-goldLight font-bold cursor-pointer">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-obsidian border-t border-gold/25 safe-bottom">
+        <button onclick="confirmAddToCart()" class="w-full min-h-[48px] bg-gold hover:bg-goldLight text-obsidian uppercase tracking-[0.16em] font-bold text-xs sm:text-sm py-3.5 flex items-center justify-center gap-2 transition-all cursor-pointer">
+          <span>Agregar al pedido</span>
+          <span>•</span>
+          <span id="modalTotalBtn" class="font-display font-bold text-base">$0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SLIDE-OVER CART DRAWER ================= -->
+  <div id="cartOverlay" onclick="closeCart()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 drawer-dvh w-full max-w-md bg-surface border-l border-gold/35 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="bg-obsidian text-cream px-4 sm:px-5 pb-4 safe-top flex items-center justify-between border-b border-gold/25 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-goldLight"></i>
+        <div>
+          <h3 class="font-display font-bold text-xl leading-none">Tu Pedido</h3>
+          <p class="text-[11px] text-cream/65 mt-0.5">Listo para mandar al chef</p>
+        </div>
+      </div>
+      <button onclick="closeCart()" class="w-10 h-10 flex items-center justify-center bg-white/5 hover:bg-surfaceLight text-goldLight cursor-pointer border border-gold/25">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 space-y-5 overscroll-contain">
+      <div id="cartEmpty" class="text-center py-12 px-4">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-obsidian border border-gold/30 flex items-center justify-center text-gold/70">
+          <i data-lucide="utensils" class="w-8 h-8"></i>
+        </div>
+        <p class="font-display font-bold text-cream text-xl mb-1">Tu carrito está vacío</p>
+        <p class="text-xs text-cream/65 mb-5">Agrega tus hamburguesas, alitas o boneless favoritos para empezar.</p>
+        <button onclick="closeCart()" class="bg-gold text-obsidian uppercase tracking-[0.16em] font-bold text-xs px-6 py-3 min-h-[44px] cursor-pointer">Ver Menú</button>
+      </div>
+
+      <div id="cartItems" class="space-y-3 hidden"></div>
+
+      <form id="checkoutForm" novalidate onsubmit="submitOrder(event)" class="hidden space-y-4 border-t border-gold/25 pt-4">
+        <div>
+          <label class="block text-[11px] font-bold text-goldLight uppercase tracking-[0.14em] mb-2">¿Cómo deseas recibir tu pedido? *</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="btnPickup" onclick="setDeliveryType('pickup')" class="flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-3 border uppercase tracking-wider text-xs font-bold transition-all cursor-pointer bg-gold text-obsidian border-gold">
+              <i data-lucide="store" class="w-4 h-4"></i>
+              Pasar por él
+            </button>
+            <button type="button" id="btnDelivery" onclick="setDeliveryType('delivery')" class="flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-3 border uppercase tracking-wider text-xs font-bold transition-all cursor-pointer bg-obsidian text-cream/85 border-gold/25 hover:border-goldLight">
+              <i data-lucide="bike" class="w-4 h-4"></i>
+              A domicilio
+            </button>
+          </div>
+        </div>
+
+        <div id="pickupTimeGroup" class="bg-obsidian border border-gold/35 p-3.5 flex items-center gap-3">
+          <i data-lucide="clock" class="w-5 h-5 text-goldLight shrink-0"></i>
+          <p class="text-xs sm:text-sm text-cream font-semibold">
+            Pasar por tu pedido en un tiempo de: <span class="text-goldLight">30-45 min aprox.</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-goldLight uppercase tracking-[0.12em] mb-1">Tu Nombre *</label>
+            <input type="text" id="custName" maxlength="60" placeholder="Ej. Carlos Mendoza" class="w-full bg-obsidian border border-gold/25 focus:border-goldLight px-3 py-2.5 text-base sm:text-sm text-cream outline-none" />
+            <p id="errName" class="hidden text-[11px] text-red-400 mt-1"></p>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-goldLight uppercase tracking-[0.12em] mb-1">Tu Teléfono / WhatsApp (10 dígitos) *</label>
+            <input type="tel" id="custPhone" maxlength="14" placeholder="Ej. 3121234567" class="w-full bg-obsidian border border-gold/25 focus:border-goldLight px-3 py-2.5 text-base sm:text-sm text-cream outline-none" />
+            <p id="errPhone" class="hidden text-[11px] text-red-400 mt-1"></p>
+          </div>
+
+          <div id="addressGroup" class="hidden">
+            <label class="block text-[11px] font-bold text-goldLight uppercase tracking-[0.12em] mb-1">Tu Domicilio *</label>
+            <input type="text" id="custAddress" maxlength="140" placeholder="Calle, número y colonia" class="w-full bg-obsidian border border-gold/25 focus:border-goldLight px-3 py-2.5 text-base sm:text-sm text-cream outline-none" />
+            <p id="errAddress" class="hidden text-[11px] text-red-400 mt-1"></p>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-goldLight uppercase tracking-[0.12em] mb-1">Nota general para el chef (opcional)</label>
+            <textarea id="orderGeneralNote" rows="2" maxlength="160" placeholder="Ej: Agregar servilletas extra, sin chile..." class="w-full bg-obsidian border border-gold/25 focus:border-goldLight px-3 py-2 text-base sm:text-sm text-cream outline-none resize-none"></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-goldLight uppercase tracking-[0.12em] mb-1">Método de pago *</label>
+          <select id="paymentMethod" onchange="toggleCashInput()" class="w-full bg-obsidian border border-gold/25 focus:border-goldLight px-3 py-2.5 text-base sm:text-sm text-cream outline-none font-medium">
+            <option value="Efectivo">Efectivo</option>
+            <option value="Tarjeta">Tarjeta</option>
+            <option value="Transferencia">Transferencia bancaria</option>
+          </select>
+
+          <div id="cashBox" class="mt-2.5 bg-obsidian border border-gold/20 p-3">
+            <label class="block text-[11px] font-bold text-cream/80 uppercase mb-1">¿Con cuánto pagas? (Para llevar tu cambio listo)</label>
+            <input type="number" id="cashAmount" min="0" step="any" oninput="calculateChange()" placeholder="Ej. 500" class="w-full bg-surface border border-gold/25 px-3 py-2 text-base sm:text-sm text-cream outline-none font-semibold" />
+            <p id="changeResult" class="text-xs font-bold mt-1.5 hidden"></p>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div id="cartFooter" class="hidden p-4 bg-obsidian border-t border-gold/25 space-y-3 safe-bottom shrink-0">
+      <div class="flex items-center justify-between text-cream">
+        <span class="uppercase tracking-[0.16em] text-xs font-bold text-cream/80">Total a pagar</span>
+        <span id="cartTotalDisplay" class="font-display font-bold text-2xl text-goldLight">$0</span>
+      </div>
+      <button type="submit" form="checkoutForm" class="w-full min-h-[48px] bg-[#25D366] hover:bg-[#1EBE5D] text-obsidian uppercase tracking-[0.16em] font-bold text-sm py-3.5 flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.24.68-1.42 1.31-1.95 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.17-1.56-1.17-2.98 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.15.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.68-.17 1.36z"/>
+        </svg>
+        Mandar al chef
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 right-3 left-3 sm:left-auto sm:right-4 z-50 hidden bg-gold text-obsidian border border-goldLight px-4 py-2.5 shadow-xl text-xs font-bold flex items-center justify-center sm:justify-start gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i>
+    <span id="toastText">Agregado al pedido</span>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const TELEFONO_WHATSAPP = "5213122449447";
+    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbx6fSTrc1Wsm8uUyDQc9Z7KfhFQQ-Wur_ST0loGxRyqCq3DorbetgcLqAZv6AUVrnDJ/exec";
+    const NUMERO_CUENTA_PAGO = "Pendiente de configurar";
+
+    const DEFAULT_MENU_ITEMS = [
+      { id: "ham-clasica", category: "Hamburguesas", name: "Hamburguesa Clásica", price: 109, description: "Carne de res, queso amarillo gratinado, tocino y verdura. Incluye papas crispy.", badge: "Incluye papas", image: "https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=700" },
+      { id: "ham-doble", category: "Hamburguesas", name: "Hamburguesa Doble", price: 125, description: "Doble porción de carne de res, queso amarillo gratinado, doble porción de tocino y verdura. Incluye papas crispy.", badge: "Foto Real", image: "hamburguesa de doble carne.jpg" },
+      { id: "ham-suprema", category: "Hamburguesas", name: "La Suprema", price: 135, description: "Doble porción de carne de res, tocino, salchicha, jamón, queso gouda, queso amarillo y verdura. Incluye papas crispy.", badge: "La más pedida", image: "https://images.pexels.com/photos/2983101/pexels-photo-2983101.jpeg?auto=compress&cs=tinysrgb&w=700" },
+      { id: "ham-smash3", category: "Hamburguesas", name: "Smash 3 Quesos", price: 145, description: "Triple porción de carne de res, queso amarillo, queso gouda, queso mozzarella y cebolla caramelizada. Incluye papas crispy.", badge: "Triple carne", image: "https://images.pexels.com/photos/3616956/pexels-photo-3616956.jpeg?auto=compress&cs=tinysrgb&w=700" },
+      { id: "snack-chicken-fries", category: "Snacks", name: "Chicken Fries", price: 115, description: "Papas fritas con queso gouda gratinado coronado con pollo frito.", badge: "Foto Real", image: "pollo frito.jpg" },
+      { id: "snack-papas-crispy", category: "Snacks", name: "Papas Crispy", price: 49, description: "Orden de papas fritas crujientes.", badge: null, image: "https://images.pexels.com/photos/1583884/pexels-photo-1583884.jpeg?auto=compress&cs=tinysrgb&w=700" },
+      { id: "snack-papas-gajo", category: "Snacks", name: "Papas Gajo", price: 60, description: "Orden de papas fritas en forma de gajo.", badge: null, image: "https://images.pexels.com/photos/1893556/pexels-photo-1893556.jpeg?auto=compress&cs=tinysrgb&w=700" },
+      { id: "boneless-10", category: "Boneless", name: "Boneless 10 piezas", price: 145, description: "10 piezas bañadas en tu salsa favorita (BBQ, Mango Habanero o Buffalo).", badge: "Elige salsa", image: "https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=700" },
+      { id: "boneless-15", category: "Boneless", name: "Boneless 15 piezas", price: 195, description: "15 piezas bañadas en tu salsa favorita (BBQ, Mango Habanero o Buffalo).", badge: "Para compartir", image: "https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=700" },
+      { id: "boneless-20", category: "Boneless", name: "Boneless 20 piezas", price: 260, description: "20 piezas bañadas en tu salsa favorita (BBQ, Mango Habanero o Buffalo).", badge: "Combo grande", image: "https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=700" },
+      { id: "alitas-10", category: "Alitas", name: "Alitas 10 piezas", price: 125, description: "10 piezas doraditas en tu salsa favorita (BBQ, Mango Habanero o Buffalo).", badge: "Elige salsa", image: "https://images.pexels.com/photos/60616/fried-chicken-chicken-fried-crunchy-60616.jpeg?auto=compress&cs=tinysrgb&w=700" },
+      { id: "alitas-15", category: "Alitas", name: "Alitas 15 piezas", price: 175, description: "15 piezas doraditas en tu salsa favorita (BBQ, Mango Habanero o Buffalo).", badge: "Para compartir", image: "https://images.pexels.com/photos/60616/fried-chicken-chicken-fried-crunchy-60616.jpeg?auto=compress&cs=tinysrgb&w=700" },
+      { id: "alitas-20", category: "Alitas", name: "Alitas 20 piezas", price: 230, description: "20 piezas doraditas en tu salsa favorita (BBQ, Mango Habanero o Buffalo).", badge: "Combo grande", image: "https://images.pexels.com/photos/60616/fried-chicken-chicken-fried-crunchy-60616.jpeg?auto=compress&cs=tinysrgb&w=700" },
+      { id: "ref-coca", category: "Refrescos", name: "Coca-Cola", price: 30, description: "Refresco clásico bien frío.", badge: null, image: "https://images.pexels.com/photos/2983100/pexels-photo-2983100.jpeg?auto=compress&cs=tinysrgb&w=700" },
+      { id: "ref-coca-zero", category: "Refrescos", name: "Coca-Cola Zero", price: 30, description: "Refresco sin azúcar bien frío.", badge: "Sin azúcar", image: "https://vinotecamx.vtexassets.com/arquivos/ids/1649646/CL9168-Vinoteca-Coca-Cola-Zero-Lata-355-ml-001.jpg.jpg?v=639200698424070000" },
+      { id: "ref-fanta", category: "Refrescos", name: "Fanta", price: 30, description: "Refresco sabor naranja bien frío.", badge: "Naranja", image: "fanta.webp" },
+      { id: "ref-sprite", category: "Refrescos", name: "Sprite", price: 30, description: "Refresco sabor lima-limón bien frío.", badge: "Lima-Limón", image: "sprite.avif" },
+      { id: "ref-mundet", category: "Refrescos", name: "Sidral Mundet", price: 30, description: "Refresco sabor manzana bien frío.", badge: "Manzana", image: "sidral mundet.jpg" },
+      { id: "ref-fresca", category: "Refrescos", name: "Fresca", price: 30, description: "Refresco sabor toronja bien frío.", badge: "Toronja", image: "fresca.avif" }
+    ];
+
+    let MENU_ITEMS = loadMenuPrices();
+    const CATEGORIES = ["Todos", "Hamburguesas", "Snacks", "Boneless", "Alitas", "Refrescos"];
+    let activeCategory = "Todos";
+    let deliveryType = "pickup";
+    let cart = [];
+    let currentProduct = null;
+    let modalQty = 1;
+    let countdownInterval = null;
+
+    function loadMenuPrices() {
+      const saved = JSON.parse(localStorage.getItem("charlies_custom_prices") || "{}");
+      return DEFAULT_MENU_ITEMS.map(item => ({
+        ...item,
+        price: saved[item.id] !== undefined ? Number(saved[item.id]) : item.price
+      }));
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+      document.getElementById("cuentaPagoText").textContent = NUMERO_CUENTA_PAGO;
+      renderCategories();
+      renderMenu();
+      updateCartUI();
+      setDeliveryType("pickup");
+      checkSavedSession();
+      lucide.createIcons();
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeProductModal();
+          closeCart();
+          closeLoginModal();
+        }
+      });
+    });
+
+    /* ========= LOGIN, CUENTA REGRESIVA EN VIVO Y PANEL ========= */
+    function openLoginModal() {
+      const session = getSavedSession();
+      const form = document.getElementById("loginForm");
+      const panel = document.getElementById("loggedPanel");
+      const title = document.getElementById("loginModalTitle");
+      document.getElementById("loginError").classList.add("hidden");
+
+      if (session) {
+        title.textContent = "Mi Cuenta";
+        form.classList.add("hidden");
+        panel.classList.remove("hidden");
+        document.getElementById("loggedUserText").textContent = session.usuario;
+        document.getElementById("loggedRoleText").textContent = session.rol === "admin"
+          ? "Administrador (Acceso ilimitado, sin cobro)"
+          : "Cliente";
+        startLiveCountdown(session);
+        renderPriceEditor();
+      } else {
+        title.textContent = "Iniciar Sesión";
+        form.classList.remove("hidden");
+        panel.classList.add("hidden");
+        stopLiveCountdown();
+      }
+
+      const modal = document.getElementById("loginModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById("loginModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      stopLiveCountdown();
+    }
+
+    function stopLiveCountdown() {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+    }
+
+    function startLiveCountdown(session) {
+      stopLiveCountdown();
+      const el = document.getElementById("loggedCountdownText");
+      if (session.rol === "admin") {
+        el.className = "font-mono font-bold text-base text-goldLight";
+        el.textContent = "ADMIN • SIN COBRO";
+        return;
+      }
+
+      const updateTick = () => {
+        if (!session.venceIso) {
+          el.textContent = session.acceso ? `${session.diasRestantes || 30} días restantes` : "Mensualidad pendiente";
+          return;
+        }
+        const diff = new Date(session.venceIso).getTime() - Date.now();
+        if (diff <= 0) {
+          el.className = "font-mono font-bold text-base text-red-400";
+          el.textContent = "00d 00h 00m 00s • VENCIDA";
+          saveSession({ ...session, acceso: false, motivo: "Tu mensualidad ha vencido" });
+          stopLiveCountdown();
+          return;
+        }
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        el.className = "font-mono font-bold text-base text-emerald-400";
+        el.textContent = `${String(d).padStart(2, "0")}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+      };
+
+      updateTick();
+      countdownInterval = setInterval(updateTick, 1000);
+    }
+
+    function renderPriceEditor() {
+      const container = document.getElementById("priceEditorList");
+      container.innerHTML = MENU_ITEMS.map(item => `
+        <div class="flex items-center justify-between gap-2 bg-obsidian border border-gold/20 p-2.5">
+          <div class="min-w-0">
+            <p class="font-product font-bold text-xs text-cream truncate">${item.name}</p>
+            <p class="text-[10px] text-cream/55">${item.category}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-xs text-goldLight">$</span>
+            <input
+              type="number"
+              min="1"
+              step="1"
+              id="price-input-${item.id}"
+              value="${item.price}"
+              class="w-16 bg-surface border border-gold/30 focus:border-goldLight px-2 py-1 text-xs text-cream text-right font-bold outline-none"
+            />
+            <button
+              onclick="saveProductPrice('${item.id}')"
+              class="bg-gold hover:bg-goldLight text-obsidian font-bold text-[10px] uppercase px-2.5 py-1.5 cursor-pointer"
+            >
+              Guardar
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function saveProductPrice(id) {
+      const input = document.getElementById(`price-input-${id}`);
+      const newPrice = Number(input.value);
+      if (!newPrice || newPrice <= 0) {
+        showToast("Ingresa un precio válido");
+        return;
+      }
+
+      const item = MENU_ITEMS.find(i => i.id === id);
+      if (!item) return;
+      item.price = newPrice;
+
+      // Guardar en localStorage para que se refleje de inmediato
+      const saved = JSON.parse(localStorage.getItem("charlies_custom_prices") || "{}");
+      saved[id] = newPrice;
+      localStorage.setItem("charlies_custom_prices", JSON.stringify(saved));
+
+      renderMenu();
+      showToast(`Precio actualizado: ${item.name} → $${newPrice}`);
+
+      // Enviar también a Google Sheets
+      try {
+        await fetch(URL_APPS_SCRIPT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tipo: "actualizar_precio", ...item })
+        });
+      } catch (err) {
+        console.warn("Error guardando precio en Sheets:", err);
+      }
+    }
+
+    async function downloadSalesCSV() {
+      const btn = document.getElementById("btnDownloadSales");
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = "Descargando...";
+
+      try {
+        const res = await fetch(`${URL_APPS_SCRIPT}?action=ventas`);
+        const data = await res.json();
+        if (!data.ok || !Array.isArray(data.ventas) || data.ventas.length === 0) {
+          showToast("No hay ventas registradas todavía");
+          return;
+        }
+
+        const csvContent = data.ventas
+          .map(row => row.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+
+        const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `registro_ventas_charlies_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Registro de ventas descargado");
+      } catch (err) {
+        showToast("Actualiza tu Apps Script para exportar ventas");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        lucide.createIcons();
+      }
+    }
+
+    function getSavedSession() {
+      try { return JSON.parse(localStorage.getItem("charlies_session") || "null"); }
+      catch { return null; }
+    }
+
+    function saveSession(obj) {
+      localStorage.setItem("charlies_session", JSON.stringify(obj));
+      applySessionState(obj);
+    }
+
+    function logoutSession() {
+      localStorage.removeItem("charlies_session");
+      document.getElementById("sessionBadge").classList.add("hidden");
+      document.getElementById("paymentLockOverlay").classList.add("hidden");
+      document.getElementById("paymentLockOverlay").classList.remove("flex");
+      closeLoginModal();
+      showToast("Sesión cerrada");
+    }
+
+    function applySessionState(session) {
+      const badge = document.getElementById("sessionBadge");
+      const lock = document.getElementById("paymentLockOverlay");
+      if (!session) {
+        badge.classList.add("hidden");
+        lock.classList.add("hidden");
+        lock.classList.remove("flex");
+        return;
+      }
+
+      badge.classList.remove("hidden");
+      if (session.rol === "admin") {
+        badge.textContent = "ADMIN";
+        lock.classList.add("hidden");
+        lock.classList.remove("flex");
+        return;
+      }
+
+      if (!session.acceso) {
+        badge.textContent = "PAGO PENDIENTE";
+        document.getElementById("lockReason").textContent = session.motivo || "Tu mensualidad ha vencido o está pendiente de pago.";
+        lock.classList.remove("hidden");
+        lock.classList.add("flex");
+      } else {
+        badge.textContent = `${session.diasRestantes}d restantes`;
+        lock.classList.add("hidden");
+        lock.classList.remove("flex");
+      }
+    }
+
+    async function checkSavedSession() {
+      const session = getSavedSession();
+      if (!session) return;
+      applySessionState(session);
+
+      if (URL_APPS_SCRIPT && session.rol !== "admin") {
+        try {
+          const res = await fetch(`${URL_APPS_SCRIPT}?action=check_access&usuario=${encodeURIComponent(session.usuario)}`);
+          const data = await res.json();
+          if (data.ok) saveSession({ ...session, ...data });
+        } catch (err) {
+          console.warn("No se pudo verificar estado en Sheets:", err);
+        }
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const usuario = document.getElementById("loginUser").value.trim();
+      const contrasena = document.getElementById("loginPass").value.trim();
+      const errEl = document.getElementById("loginError");
+      const btn = document.getElementById("loginBtn");
+      errEl.classList.add("hidden");
+
+      if (usuario.toLowerCase() === "administrador" && contrasena === "azul123") {
+        saveSession({ usuario: "administrador", rol: "admin", acceso: true, diasRestantes: 9999 });
+        openLoginModal();
+        showToast("Bienvenido, Administrador");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+      try {
+        const res = await fetch(URL_APPS_SCRIPT, {
+          method: "POST",
+          body: JSON.stringify({ tipo: "login", usuario, contrasena })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          errEl.textContent = data.error || "Usuario o contraseña incorrectos.";
+          errEl.classList.remove("hidden");
+        } else {
+          saveSession(data);
+          openLoginModal();
+          showToast(data.acceso ? `Bienvenido ${data.usuario}` : "Acceso bloqueado por pago pendiente");
+        }
+      } catch (err) {
+        errEl.textContent = "Error al conectar con la base de datos.";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Entrar";
+      }
+    }
+
+    /* ========= MENÚ Y CARRITO ========= */
+    function setDeliveryType(type) {
+      deliveryType = type;
+      const btnPickup = document.getElementById("btnPickup");
+      const btnDelivery = document.getElementById("btnDelivery");
+      const addressGroup = document.getElementById("addressGroup");
+      const pickupTimeGroup = document.getElementById("pickupTimeGroup");
+
+      if (type === "pickup") {
+        btnPickup.className = "flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-3 border uppercase tracking-wider text-xs font-bold transition-all cursor-pointer bg-gold text-obsidian border-gold";
+        btnDelivery.className = "flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-3 border uppercase tracking-wider text-xs font-bold transition-all cursor-pointer bg-obsidian text-cream/85 border-gold/25 hover:border-goldLight";
+        addressGroup.classList.add("hidden");
+        pickupTimeGroup.classList.remove("hidden");
+        setError("errAddress", "");
+      } else {
+        btnDelivery.className = "flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-3 border uppercase tracking-wider text-xs font-bold transition-all cursor-pointer bg-gold text-obsidian border-gold";
+        btnPickup.className = "flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-3 border uppercase tracking-wider text-xs font-bold transition-all cursor-pointer bg-obsidian text-cream/85 border-gold/25 hover:border-goldLight";
+        addressGroup.classList.remove("hidden");
+        pickupTimeGroup.classList.add("hidden");
+      }
+      lucide.createIcons();
+    }
+
+    function renderCategories() {
+      const container = document.getElementById("categoryFilters");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        return `<button onclick="setCategory('${cat}')" class="shrink-0 min-h-[40px] uppercase tracking-[0.16em] text-xs px-4 sm:px-5 py-2 border transition-all cursor-pointer ${isActive ? 'bg-gold text-obsidian border-gold font-bold' : 'bg-surface text-cream/80 border-gold/25 hover:border-goldLight font-semibold'}">${cat}</button>`;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      const items = activeCategory === "Todos" ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === activeCategory);
+
+      grid.innerHTML = items.map(item => `
+        <article class="editorial-frame bg-surface overflow-hidden flex flex-col justify-between card-editorial">
+          <div class="relative h-44 sm:h-48 bg-obsidian overflow-hidden">
+            <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover img-zoom" />
+            <span class="absolute top-3 left-3 bg-obsidian/92 text-goldLight uppercase tracking-[0.2em] text-[9px] font-bold px-2.5 py-1 border border-gold/40">${item.category}</span>
+            ${item.badge ? `<span class="absolute top-3 right-3 bg-gold text-obsidian font-bold uppercase tracking-wider text-[9px] px-2.5 py-1">${item.badge}</span>` : ""}
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-product font-bold text-base sm:text-lg tracking-wide text-cream leading-snug mb-1.5">${item.name}</h3>
+              <p class="text-xs sm:text-sm text-cream/75 leading-relaxed mb-5">${item.description}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3.5 border-t border-gold/20">
+              <span class="font-display font-bold text-xl sm:text-2xl text-goldLight">$${item.price}</span>
+              <button onclick="openProductModal('${item.id}')" class="min-h-[42px] inline-flex items-center gap-1.5 bg-gold hover:bg-goldLight text-obsidian uppercase tracking-[0.14em] font-bold text-[11px] px-4 py-2.5 transition-colors cursor-pointer">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                Agregar
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    function openProductModal(productId) {
+      currentProduct = MENU_ITEMS.find(p => p.id === productId);
+      if (!currentProduct) return;
+
+      modalQty = 1;
+      document.getElementById("modalImg").src = currentProduct.image;
+      document.getElementById("modalCategory").textContent = currentProduct.category;
+      document.getElementById("modalTitle").textContent = currentProduct.name;
+      document.getElementById("modalDesc").textContent = currentProduct.description;
+      document.getElementById("modalQty").textContent = modalQty;
+      document.getElementById("modalNotes").value = "";
+
+      document.getElementById("optPapasGajo").checked = false;
+      document.getElementById("optRanchExtra").checked = false;
+      document.querySelectorAll('input[name="salsa"]').forEach(r => r.checked = false);
+      document.getElementById("sauceError").classList.add("hidden");
+
+      const isBurger = currentProduct.category === "Hamburguesas";
+      const isWingOrBoneless = currentProduct.category === "Boneless" || currentProduct.category === "Alitas";
+      const isDrink = currentProduct.category === "Refrescos";
+
+      document.getElementById("burgerOptions").classList.toggle("hidden", !isBurger);
+      document.getElementById("wingOptions").classList.toggle("hidden", !isWingOrBoneless);
+      document.getElementById("notesBox").classList.toggle("hidden", isDrink);
+
+      updateModalPrice();
+      const modal = document.getElementById("productModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById("productModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      if (document.getElementById("cartDrawer").classList.contains("translate-x-full")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById("modalQty").textContent = modalQty;
+      updateModalPrice();
+    }
+
+    function getUnitExtraPrice() {
+      let extra = 0;
+      if (currentProduct.category === "Hamburguesas" && document.getElementById("optPapasGajo").checked) extra += 15;
+      if ((currentProduct.category === "Boneless" || currentProduct.category === "Alitas") && document.getElementById("optRanchExtra").checked) extra += 20;
+      return extra;
+    }
+
+    function updateModalPrice() {
+      if (!currentProduct) return;
+      document.getElementById("modalTotalBtn").textContent = `$${(currentProduct.price + getUnitExtraPrice()) * modalQty}`;
+    }
+
+    function confirmAddToCart() {
+      if (!currentProduct) return;
+      const isWingOrBoneless = currentProduct.category === "Boneless" || currentProduct.category === "Alitas";
+      let salsa = null;
+      if (isWingOrBoneless) {
+        const selected = document.querySelector('input[name="salsa"]:checked');
+        if (!selected) {
+          document.getElementById("sauceError").classList.remove("hidden");
+          return;
+        }
+        salsa = selected.value;
+      }
+
+      const papasGajo = currentProduct.category === "Hamburguesas" && document.getElementById("optPapasGajo").checked;
+      const ranchExtra = isWingOrBoneless && document.getElementById("optRanchExtra").checked;
+      const notes = document.getElementById("modalNotes").value.trim();
+      const unitPrice = currentProduct.price + getUnitExtraPrice();
+
+      const itemKey = `${currentProduct.id}|${salsa || ""}|${papasGajo}|${ranchExtra}|${notes}`;
+      const existing = cart.find(i => i.key === itemKey);
+      if (existing) existing.qty += modalQty;
+      else cart.push({ key: itemKey, id: currentProduct.id, name: currentProduct.name, category: currentProduct.category, unitPrice, qty: modalQty, salsa, papasGajo, ranchExtra, notes });
+
+      closeProductModal();
+      updateCartUI();
+      showToast(`${currentProduct.name} agregado al pedido`);
+    }
+
+    function openCart() {
+      document.getElementById("cartOverlay").classList.remove("hidden");
+      document.getElementById("cartDrawer").classList.remove("translate-x-full");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCart() {
+      document.getElementById("cartOverlay").classList.add("hidden");
+      document.getElementById("cartDrawer").classList.add("translate-x-full");
+      document.body.style.overflow = "";
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function getCartTotal() { return cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0); }
+    function getCartCount() { return cart.reduce((sum, item) => sum + item.qty, 0); }
+
+    function updateCartUI() {
+      const count = getCartCount();
+      const total = getCartTotal();
+      const countEl = document.getElementById("headerCartCount");
+      countEl.textContent = count;
+      countEl.classList.remove("animate-badge-pop");
+      void countEl.offsetWidth;
+      if (count > 0) countEl.classList.add("animate-badge-pop");
+
+      document.getElementById("headerCartTotal").textContent = `$${total}`;
+      document.getElementById("floatCartCount").textContent = count;
+      document.getElementById("floatCartTotal").textContent = `$${total}`;
+      document.getElementById("cartTotalDisplay").textContent = `$${total}`;
+
+      const floatingBar = document.getElementById("floatingCartBar");
+      const emptyEl = document.getElementById("cartEmpty");
+      const itemsEl = document.getElementById("cartItems");
+      const formEl = document.getElementById("checkoutForm");
+      const footerEl = document.getElementById("cartFooter");
+
+      if (count === 0) {
+        floatingBar.classList.add("hidden");
+        emptyEl.classList.remove("hidden");
+        itemsEl.classList.add("hidden");
+        formEl.classList.add("hidden");
+        footerEl.classList.add("hidden");
+        itemsEl.innerHTML = "";
+        return;
+      }
+
+      floatingBar.classList.remove("hidden");
+      emptyEl.classList.add("hidden");
+      itemsEl.classList.remove("hidden");
+      formEl.classList.remove("hidden");
+      footerEl.classList.remove("hidden");
+
+      itemsEl.innerHTML = cart.map((item, idx) => {
+        const extras = [];
+        if (item.salsa) extras.push(`Salsa: ${item.salsa}`);
+        if (item.papasGajo) extras.push("Cambio a Papas Gajo (+$15)");
+        if (item.ranchExtra) extras.push("Aderezo Ranch extra (+$20)");
+        if (item.notes) extras.push(`Nota: "${item.notes}"`);
+
+        return `
+          <div class="bg-obsidian border border-gold/25 p-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="font-product font-bold text-sm text-cream leading-tight tracking-wide">${item.name}</h4>
+                ${extras.length ? `<p class="text-[11px] text-cream/70 mt-1 leading-snug">${extras.join(" • ")}</p>` : ""}
+              </div>
+              <button onclick="removeItem(${idx})" class="w-8 h-8 flex items-center justify-center text-cream/45 hover:text-goldLight cursor-pointer shrink-0" title="Eliminar">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="flex items-center justify-between mt-3 pt-2 border-t border-gold/15">
+              <div class="flex items-center gap-2 bg-surface border border-gold/25 px-1.5 py-0.5">
+                <button onclick="updateQty(${idx}, -1)" class="w-8 h-8 font-bold text-goldLight cursor-pointer">-</button>
+                <span class="text-xs font-bold w-4 text-center text-cream">${item.qty}</span>
+                <button onclick="updateQty(${idx}, 1)" class="w-8 h-8 font-bold text-goldLight cursor-pointer">+</button>
+              </div>
+              <span class="font-display font-bold text-base text-goldLight">$${item.unitPrice * item.qty}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      calculateChange();
+      lucide.createIcons();
+    }
+
+    function toggleCashInput() {
+      const method = document.getElementById("paymentMethod").value;
+      document.getElementById("cashBox").classList.toggle("hidden", method !== "Efectivo");
+    }
+
+    function calculateChange() {
+      const total = getCartTotal();
+      const raw = document.getElementById("cashAmount").value;
+      const resEl = document.getElementById("changeResult");
+      if (!raw || Number(raw) <= 0) { resEl.classList.add("hidden"); return; }
+
+      const paid = Number(raw);
+      resEl.classList.remove("hidden");
+      if (paid < total) {
+        resEl.className = "text-xs font-bold text-red-400 mt-1.5";
+        resEl.textContent = `Faltan $${total - paid} para cubrir el total.`;
+      } else {
+        resEl.className = "text-xs font-bold text-emerald-400 mt-1.5";
+        resEl.textContent = `Tu cambio será de $${paid - total}`;
+      }
+    }
+
+    function generateFolio() { return `#CB-${Math.floor(1000 + Math.random() * 9000)}`; }
+
+    async function guardarEnSheets(pedido) {
+      if (!URL_APPS_SCRIPT) return;
+      try {
+        await fetch(URL_APPS_SCRIPT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tipo: "venta", ...pedido })
+        });
+      } catch (err) {
+        console.warn("No se pudo registrar en Google Sheets:", err);
+      }
+    }
+
+    function setError(id, msg) {
+      const el = document.getElementById(id);
+      if (!msg) { el.classList.add("hidden"); el.textContent = ""; }
+      else { el.classList.remove("hidden"); el.textContent = msg; }
+    }
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const name = document.getElementById("custName").value.trim();
+      const phoneRaw = document.getElementById("custPhone").value.replace(/\D/g, "");
+      const address = deliveryType === "delivery" ? document.getElementById("custAddress").value.trim() : "";
+      const generalNote = document.getElementById("orderGeneralNote").value.trim();
+      const payment = document.getElementById("paymentMethod").value;
+      const cashVal = Number(document.getElementById("cashAmount").value || 0);
+      const total = getCartTotal();
+
+      let valid = true;
+      if (name.length < 3) { setError("errName", "Ingresa tu nombre completo (mínimo 3 letras)."); valid = false; } else setError("errName", "");
+      if (phoneRaw.length < 10) { setError("errPhone", "Ingresa un número válido de 10 dígitos."); valid = false; } else setError("errPhone", "");
+      if (deliveryType === "delivery") {
+        if (address.length < 6) { setError("errAddress", "Ingresa tu domicilio (calle, número y colonia)."); valid = false; } else setError("errAddress", "");
+      } else setError("errAddress", "");
+      if (!valid) return;
+
+      const deliveryLabel = deliveryType === "delivery" ? "Envío a domicilio" : "Pasar a recoger en sucursal";
+      const tiempoEstimado = deliveryType === "pickup" ? "30-45 min aprox." : "Envío a domicilio";
+      const folio = generateFolio();
+      const fecha = new Date().toLocaleString("es-MX");
+
+      let paymentDetail = payment;
+      if (payment === "Efectivo" && cashVal >= total) {
+        paymentDetail = `Efectivo (Paga con $${cashVal} • Cambio: $${cashVal - total})`;
+      }
+
+      const productLines = cart.map(item => {
+        let line = `• ${item.qty}x ${item.name} ($${item.unitPrice * item.qty})`;
+        if (item.salsa) line += `\n   ↳ Salsa: ${item.salsa}`;
+        if (item.papasGajo) line += `\n   ↳ Cambio a Papas Gajo (+$15 c/u)`;
+        if (item.ranchExtra) line += `\n   ↳ Aderezo Ranch extra (+$20 c/u)`;
+        if (item.notes) line += `\n   ↳ Nota: ${item.notes}`;
+        return line;
+      }).join("\n");
+
+      const message =
+`🍔 *PEDIDO PARA EL CHEF — CHARLIE'S*
+🧾 *Folio:* ${folio}
+📦 *Modalidad:* ${deliveryLabel}
+👤 *Cliente:* ${name}
+📞 *Tel:* ${phoneRaw}
+${address ? `🏠 *Domicilio:* ${address}\n` : `⏰ *Tiempo estimado:* ${tiempoEstimado}\n`}━━━━━━━━━━━━━━━━━━
+*DETALLE:*
+${productLines}
+${generalNote ? `\n📝 *Nota general:* ${generalNote}` : ""}
+━━━━━━━━━━━━━━━━━━
+💰 *TOTAL:* $${total} MXN
+💳 *Pago:* ${paymentDetail}`;
+
+      guardarEnSheets({
+        folio, fecha, modalidad: deliveryLabel, cliente: name, telefono: phoneRaw,
+        domicilio: address || "Recoge en sucursal",
+        tiempoEstimado,
+        pago: paymentDetail, total,
+        notaGeneral: generalNote,
+        productos: cart.map(i => `${i.qty}x ${i.name}${i.salsa ? ' ('+i.salsa+')' : ''}`).join(", ")
+      });
+
+      const waUrl = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      closeCart();
+      showToast("Abriendo WhatsApp para mandar al chef");
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = text;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
+  </script>
+</body>
+</html>
