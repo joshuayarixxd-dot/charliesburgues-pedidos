@@ -356,10 +356,18 @@
       </div>
       <h2 class="font-display font-bold text-2xl sm:text-3xl text-cream mb-2">Acceso Suspendido</h2>
       <p id="lockReason" class="text-sm text-cream/80 mb-5">Tu mensualidad ha vencido o está pendiente de pago.</p>
-      <div class="bg-obsidian border border-gold/35 p-4 text-left text-sm space-y-2 mb-6">
+      <div class="bg-obsidian border border-gold/35 p-4 text-left text-sm space-y-3 mb-6">
         <p class="text-[10px] uppercase tracking-[0.2em] text-goldLight font-bold">Datos para realizar tu pago</p>
-        <p class="text-cream"><strong>Cuenta / CLABE:</strong> <span id="cuentaPagoText" class="text-goldLight">Pendiente de configurar</span></p>
+        <div class="flex items-center justify-between gap-2 bg-surface border border-gold/25 px-3 py-2">
+          <span id="cuentaPagoText" class="font-mono font-bold text-goldLight tracking-wider text-sm">4217470207049905</span>
+          <button type="button" onclick="copiarCuenta()" class="bg-gold hover:bg-goldLight text-obsidian text-[10px] font-bold uppercase px-2.5 py-1.5 cursor-pointer shrink-0">
+            Copiar
+          </button>
+        </div>
         <p class="text-xs text-cream/65">Una vez realizado tu pago, envía tu comprobante para reactivar tu acceso inmediatamente.</p>
+        <a id="btnEnviarComprobante" href="https://wa.me/5213113726638?text=Hola%2C%20acabo%20de%20realizar%20el%20pago%20de%20mi%20mensualidad%20de%20Charlie%27s.%20Adjunto%20comprobante." target="_blank" rel="noopener noreferrer" class="w-full min-h-[42px] inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-obsidian font-bold text-xs uppercase tracking-wider px-4 py-2.5">
+          Ya pagué, enviar comprobante
+        </a>
       </div>
       <button onclick="openLoginModal()" class="w-full min-h-[44px] bg-gold text-obsidian uppercase tracking-[0.14em] font-bold text-xs cursor-pointer">
         Cambiar de cuenta / Soy Administrador
@@ -573,8 +581,8 @@
   <!-- ================= JAVASCRIPT ================= -->
   <script>
     const TELEFONO_WHATSAPP = "5213122449447";
-    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbx6fSTrc1Wsm8uUyDQc9Z7KfhFQQ-Wur_ST0loGxRyqCq3DorbetgcLqAZv6AUVrnDJ/exec";
-    const NUMERO_CUENTA_PAGO = "Pendiente de configurar";
+    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzNo7xHnRNepZx7-4Uw8tmSC8eb185Xg1tUUxJTD9oyxoZtNsA4h67KVAoujRafCfCF/exec";
+    const NUMERO_CUENTA_PAGO = "4217470207049905";
 
     const DEFAULT_MENU_ITEMS = [
       { id: "ham-clasica", category: "Hamburguesas", name: "Hamburguesa Clásica", price: 109, description: "Carne de res, queso amarillo gratinado, tocino y verdura. Incluye papas crispy.", badge: "Incluye papas", image: "https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=700" },
@@ -633,6 +641,12 @@
         }
       });
     });
+
+    function copiarCuenta() {
+      navigator.clipboard.writeText(NUMERO_CUENTA_PAGO)
+        .then(() => showToast("Número de cuenta copiado"))
+        .catch(() => showToast("Cuenta: " + NUMERO_CUENTA_PAGO));
+    }
 
     /* ========= LOGIN, CUENTA REGRESIVA EN VIVO Y PANEL ========= */
     function openLoginModal() {
